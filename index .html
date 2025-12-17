@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas for Rowes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&family=Cinzel:wght@600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0c1a25 0%, #1a2b3a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #ffffff;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        header {
+            padding: 40px 0 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 3.8rem;
+            font-weight: 600;
+            text-align: center;
+            background: linear-gradient(135deg, #c9a66b 0%, #e8c37d 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(201, 166, 107, 0.2);
+        }
+
+        .lights-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .light {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            animation: light-twinkle 2s infinite alternate;
+            position: relative;
+        }
+
+        .light::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .light:nth-child(1) {
+            background: #dc3545;
+            animation-delay: 0s;
+        }
+
+        .light:nth-child(2) {
+            background: #28a745;
+            animation-delay: 0.2s;
+        }
+
+        .light:nth-child(3) {
+            background: #ffc107;
+            animation-delay: 0.4s;
+        }
+
+        .light:nth-child(4) {
+            background: #17a2b8;
+            animation-delay: 0.6s;
+        }
+
+        .light:nth-child(5) {
+            background: #6f42c1;
+            animation-delay: 0.8s;
+        }
+
+        .light:nth-child(6) {
+            background: #e83e8c;
+            animation-delay: 1s;
+        }
+
+        .light:nth-child(7) {
+            background: #20c997;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes light-twinkle {
+            0% {
+                opacity: 0.4;
+                transform: scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+                box-shadow: 0 0 15px currentColor;
+            }
+        }
+
+        .main-content {
+            padding: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+        }
+
+        .greeting-section {
+            text-align: center;
+        }
+
+        .name-container {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+
+        .name::before,
+        .name::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c9a66b;
+            font-size: 2rem;
+        }
+
+        .name::before {
+            left: -10px;
+        }
+
+        .name::after {
+            right: -10px;
+        }
+
+        .message-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 50px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #dc3545, #28a745, #ffc107, #17a2b8);
+        }
+
+        .greeting-text {
+            font-size: 2.8rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: #e8c37d;
+            line-height: 1.4;
+        }
+
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .signature {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #ffd700;
+            text-align: right;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tree-section {
+            position: relative;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .christmas-tree {
+            position: relative;
+            width: 240px;
+            height: 400px;
+        }
+
+        .tree-layer {
+            position: absolute;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 70px solid;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .layer-1 {
+            width: 0;
+            height: 0;
+            top: 330px;
+            border-bottom-color: #228B22;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 70px solid;
+        }
+
+        .layer-2 {
+            width: 0;
+            height: 0;
+            top: 260px;
+            border-bottom-color: #228B22;
+            border-left: 65px solid transparent;
+            border-right: 65px solid transparent;
+            border-bottom: 70px solid;
+        }
+
+        .layer-3 {
+            width: 0;
+            height: 0;
+            top: 190px;
+            border-bottom-color: #228B22;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 70px solid;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 45px;
+            background: linear-gradient(to bottom, #5d4037, #3e2723);
+            border-radius: 4px;
+        }
+
+        .tree-star {
+            position: absolute;
+            top: 134px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffd700;
+            font-size: 3.5rem;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+            animation: star-glow 3s infinite alternate;
+            z-index: 2;
+        }
+
+        @keyframes star-glow {
+            0% {
+                opacity: 0.9;
+                transform: translateX(-50%) scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.1);
+                filter: drop-shadow(0 0 10px #ffd700);
+            }
+        }
+
+        .ornament {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            animation: ornament-swing 4s infinite alternate;
+            z-index: 1;
+        }
+
+        .ornament.red {
+            background: radial-gradient(circle at 30% 30%, #dc3545, #b02a37);
+            top: 350px;
+            left: 120px;
+        }
+
+        .ornament.gold {
+            background: radial-gradient(circle at 30% 30%, #ffc107, #e0a800);
+            top: 280px;
+            left: 55px;
+        }
+
+        .ornament.silver {
+            background: radial-gradient(circle at 30% 30%, #e0e0e0, #b0b0b0);
+            top: 280px;
+            left: 185px;
+        }
+
+        .ornament.blue {
+            background: radial-gradient(circle at 30% 30%, #17a2b8, #138496);
+            top: 230px;
+            left: 70px;
+        }
+
+        .ornament.purple {
+            background: radial-gradient(circle at 30% 30%, #6f42c1, #5936a1);
+            top: 230px;
+            left: 170px;
+        }
+
+        @keyframes ornament-swing {
+            0% {
+                transform: translateX(-3px);
+            }
+
+            100% {
+                transform: translateX(3px);
+            }
+        }
+
+        .countdown-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin: 60px 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .countdown-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            color: #c9a66b;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .countdown-timer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .countdown-timer {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .time-unit {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .time-unit:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .time-value {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            font-family: 'Inter', sans-serif;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .time-label {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        .footer-content {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+        }
+
+        .footer-message {
+            font-size: 1.4rem;
+            color: #c9a66b;
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 2rem;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-icons i {
+            color: #ffd700;
+            animation: icon-float 3s infinite ease-in-out;
+        }
+
+        .footer-icons i:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .footer-icons i:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .footer-icons i:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .footer-icons i:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes icon-float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 0.95rem;
+            margin-top: 30px;
+        }
+
+        .holly-decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            opacity: 0.8;
+        }
+
+        .holly-decoration::before {
+            content: '❖';
+            font-size: 2rem;
+            color: #28a745;
+            position: absolute;
+        }
+
+        .holly-decoration::after {
+            content: '•';
+            font-size: 1.5rem;
+            color: #dc3545;
+            position: absolute;
+            top: 8px;
+            left: 12px;
+        }
+
+        .holly-1 {
+            top: 15%;
+            left: 8%;
+        }
+
+        .holly-2 {
+            top: 20%;
+            right: 10%;
+        }
+
+        .holly-3 {
+            bottom: 25%;
+            left: 5%;
+        }
+
+        .holly-4 {
+            bottom: 30%;
+            right: 7%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="logo">happy merry christmas</h1>
+            <div class="lights-row">
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+            </div>
+        </header>
+
+        <main>
+            <div class="main-content">
+                <div class="greeting-section">
+                    <div class="name-container">
+                        <h2 class="name">Rowes</h2>
+                    </div>
+
+                    <div class="message-container">
+                        <h3 class="greeting-text">Merry Christmas</h3>
+
+                        <p class="message">
+                            Wishing you a Christmas filled with joy, laughter, and wonderful moments.
+                            May this holiday season bring you warmth, happiness, and beautiful memories
+                            that last throughout the coming year.
+                        </p>
+
+                        <p class="message">
+                            As a dear friend, I hope you have the most magical Christmas
+                            surrounded by loved ones and everything that makes you smile.
+                        </p>
+
+                        <div class="signature">
+                            From your friend (ROWES)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tree-section">
+                    <div class="christmas-tree">
+                        <div class="tree-layer layer-1"></div>
+                        <div class="tree-layer layer-2"></div>
+                        <div class="tree-layer layer-3"></div>
+                        <div class="tree-trunk"></div>
+
+
+
+                        <div class="tree-star">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="countdown-section">
+                <h3 class="countdown-title">New Year Countdown</h3>
+                <div class="countdown-timer">
+                    <div class="time-unit">
+                        <div class="time-value" id="days">00</div>
+                        <div class="time-label">Days</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="hours">00</div>
+                        <div class="time-label">Hours</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="minutes">00</div>
+                        <div class="time-label">Minutes</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="seconds">00</div>
+                        <div class="time-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p class="footer-message">
+                    May the magic of Christmas fill your heart with peace, joy, and love.
+                    Wishing you a wonderful holiday season and a Happy New Year
+                </p>
+
+                <div class="footer-icons">
+                    <i class="fas fa-tree"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-gift"></i>
+                    <i class="fas fa-snowflake"></i>
+                </div>
+
+                <p class="copyright">
+                    Made with warm wishes for Rowes • Christmas 2026
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
